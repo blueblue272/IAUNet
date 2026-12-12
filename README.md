@@ -15,11 +15,6 @@ from the source archive. Verify them with `sha256sum -c weights/SHA256SUMS`.
 The checkpoints contain model state and checkpoint metadata. Train from
 ImageNet initialization for a new experiment.
 
-The image pipeline follows Simple-ReID. The MARS run follows SINet's restricted
-four-segment sampling and uses CE, cosine batch-hard triplet, InfoNCE and IAU
-part supervision. It trains for 160 epochs, with four-frame evaluation every
-10 epochs and one all-frames evaluation at the end. These are the measured
-results of this implementation.
 
 ## Setup
 
