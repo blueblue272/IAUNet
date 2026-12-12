@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+datasets/
+masks/
+runs/
+weights/*.pth.tar

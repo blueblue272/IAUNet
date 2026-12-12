@@ -1,0 +1,3 @@
+fc044ad0c6dedd758799312e104a296dcae1ae0d1373c40a099ff5dee4344caa  weights/iaunet_market1501.pth.tar
+6a687c571ffdaa57f51f21305a16aee33884e50bb1aaf8d021dbe8f1918e055a  weights/iaunet_mars.pth.tar
+4bbd1cee8e425a8a788b4cee27592da8a288b14293bac951ca3b73caae472252  weights/iaunet_msmt17.pth.tar
