@@ -79,7 +79,7 @@ The MARS training run saves final all-frames tracklet features in
   author = {Hou, Ruibing and Ma, Bingpeng and Chang, Hong and Gu, Xinqian and Shan, Shiguang and Chen, Xilin},
   title = {IAUnet: Global Context-Aware Feature Learning for Person Reidentification},
   journal = {IEEE Transactions on Neural Networks and Learning Systems},
+  pages = {4460--4474},
   year = {2020},
-  doi = {10.1109/TNNLS.2020.3017939}
 }
 ```
