@@ -97,9 +97,12 @@ def main(config):
                                          gamma=config.TRAIN.LR_SCHEDULER.DECAY_RATE)
 
     start_epoch = config.TRAIN.START_EPOCH
-    if config.MODEL.RESUME:
-        print("Loading checkpoint from '{}'".format(config.MODEL.RESUME))
-        checkpoint = torch.load(config.MODEL.RESUME, map_location='cpu', weights_only=True)
+    resume = config.MODEL.RESUME
+    if config.EVAL_MODE and not resume:
+        resume = osp.join(config.OUTPUT, 'last.pth.tar')
+    if resume:
+        print("Loading checkpoint from '{}'".format(resume))
+        checkpoint = torch.load(resume, map_location='cpu', weights_only=True)
         model.load_state_dict(checkpoint['state_dict'])
         start_epoch = checkpoint['epoch']
 
@@ -117,8 +120,6 @@ def main(config):
 
     start_time = time.time()
     train_time = 0
-    best_rank1 = -np.inf
-    best_epoch = 0
     print("==> Start training")
     for epoch in range(start_epoch, config.TRAIN.MAX_EPOCH):
         if distributed:
@@ -134,22 +135,16 @@ def main(config):
             print("==> Test")
             eval_model = model.module if distributed else model
             rank1 = test(eval_model, queryloader, galleryloader, config.TEST.DISTANCE)
-            is_best = rank1 > best_rank1
-            if is_best:
-                best_rank1 = rank1
-                best_epoch = epoch + 1
 
             state_dict = model.module.state_dict()
             save_checkpoint({
                 'state_dict': state_dict,
                 'rank1': rank1,
                 'epoch': epoch,
-            }, is_best, osp.join(config.OUTPUT, 'checkpoint_ep' + str(epoch+1) + '.pth.tar'))
+            }, osp.join(config.OUTPUT, 'checkpoint_ep' + str(epoch+1) + '.pth.tar'))
         if should_eval and distributed:
             dist.barrier()
         scheduler.step()
-
-    print("==> Best Rank-1 {:.1%}, achieved at epoch {}".format(best_rank1, best_epoch))
 
     elapsed = round(time.time() - start_time)
     elapsed = str(datetime.timedelta(seconds=elapsed))

@@ -83,3 +83,10 @@ The MARS training run saves final all-frames tracklet features in
   year = {2020},
 }
 ```
+
+## Checkpoint policy
+
+The trainer keeps numbered checkpoints and updates `last.pth.tar` at each
+scheduled save, including the final epoch. Evaluation with `--eval` (image) or `--evaluate` (video)
+loads `last.pth.tar` from the run directory unless you specify `--resume`.
+Test metrics are for reporting only. They do not determine which weights are saved.
